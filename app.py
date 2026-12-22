@@ -91,10 +91,10 @@ with tab1:
 
     sample = st.selectbox("Select a sample", [1, 2, 3, 4, 5])
 
-    image = Image.open(BASE / f"samples/image_{sample}.png")
-    truth = np.array(
-        Image.open(BASE / f"samples/mask_{sample}.png")
-    ) > 0
+   image = Image.open(BASE / f"image_{sample}.png")
+truth = np.array(
+    Image.open(BASE / f"mask_{sample}.png")
+) > 0
 
     mask, overlay = predict(image, threshold)
 
